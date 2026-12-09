@@ -9,6 +9,7 @@ Start with [QUICKSTART.md](QUICKSTART.md). Staging demo: https://beldex-starter-
 | `template/` | Next.js app: connect, live balance, send testnet BDX |
 | `examples/chain-info/` | No-build HTML: public chain info, connect, balance |
 | `examples/privacy-tokens/` | No-build HTML: list, look up and send Privacy Tokens (HF22) |
+| `examples/theme.css` | Design tokens and base styles shared by the template and the HTML examples |
 | `examples/node-utils/` | SDK helpers in Node, plus live testnet data from the explorer |
 | `RESEARCH.md` | What the SDK supports, what we verified, gaps |
 | `GRANT_NOTES.md` | Scope, roadmap and milestones for the Beldex grant |

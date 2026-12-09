@@ -1,11 +1,12 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Beldex: chain info + balance (no build step)</title>
-<style>body{font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap;word-break:break-all}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../theme.css">
 <h1>Chain info + balance</h1>
 <p>Public calls run without connecting. Connect to read your address and balance.</p>
 <p id="explorer">Testnet explorer: loading…</p>
-<button id="connect" disabled>Connect</button>
+<button id="connect" class="btn-primary" disabled>Connect</button>
 <pre id="out">Detecting wallet…</pre>
 <script src="https://cdn.jsdelivr.net/npm/@bdxi/web3js@1.0.2/dist/bdx-web3.global.js"></script>
 <script type="module">

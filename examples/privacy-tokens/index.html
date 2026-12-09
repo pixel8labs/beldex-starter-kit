@@ -1,17 +1,18 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Beldex: privacy tokens (testnet)</title>
-<style>body{font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px}input{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:6px}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap;word-break:break-all}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../theme.css">
 <h1>Privacy tokens (HF22, testnet)</h1>
 <p>Needs wallet extension v1.3+ on testnet. Tokens are registered in the wallet panel, not from dapps.</p>
-<button id="connect">Connect and list my tokens</button>
+<button id="connect" class="btn-primary">Connect and list my tokens</button>
 <h2>Look up a token</h2>
 <input id="tokenId" placeholder="token id (1–64 chars A-Za-z0-9)">
 <button id="info">getTokenInfo</button>
 <h2>Send a token</h2>
 <input id="to" placeholder="recipient testnet address">
 <input id="amount" placeholder="amount in token units, e.g. 1.5">
-<button id="send">Send (fee is paid in BDX)</button>
+<button id="send" class="btn-primary">Send (fee is paid in BDX)</button>
 <pre id="out"></pre>
 <script src="https://cdn.jsdelivr.net/npm/@bdxi/web3js@1.0.2/dist/bdx-web3.global.js"></script>
 <script type="module">

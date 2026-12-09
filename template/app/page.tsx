@@ -6,12 +6,14 @@ import { BeldexProvider, ConnectButton, useBalance, useBeldex } from '@bdxi/web3
 import { BdxRpcError, checkAddress, fromAtomic, toAtomic } from '@bdxi/web3js'
 
 const EXPLORER_TX = 'https://testnet.beldex.dev/tx/'
+// ConnectButton merges this over its inline defaults; undefined drops each default so theme.css applies.
+const UNSTYLED = { background: undefined, color: undefined, border: undefined, cursor: undefined, padding: undefined, fontWeight: undefined, fontFamily: undefined, fontSize: undefined }
 
 export default function Page() {
   return (
     <BeldexProvider>
       <h1>Beldex testnet starter</h1>
-      <ConnectButton />
+      <ConnectButton className="btn btn-primary" style={UNSTYLED} />
       <Wallet />
       <p>
         More examples: <a href="/examples/chain-info/index.html">chain info</a> ·{' '}
@@ -50,7 +52,7 @@ function Balance() {
     <p>
       Spendable: <b>{fromAtomic(balance.unlocked)} BDX</b> (total {fromAtomic(balance.total)})
       {balance.approximate && ' (approx.)'} at height {balance.height}{' '}
-      <button onClick={refresh}>Refresh</button>
+      <button className="btn-sm" onClick={refresh}>Refresh</button>
     </p>
   )
 }
@@ -101,7 +103,7 @@ function Send() {
       <form onSubmit={onSubmit}>
         <label>Recipient address<input value={to} onChange={e => setTo(e.target.value)} required /></label>
         <label>Amount (BDX)<input value={amount} onChange={e => setAmount(e.target.value)} inputMode="decimal" required /></label>
-        <button disabled={busy}>Send</button>
+        <button className="btn-primary" disabled={busy}>Send</button>
       </form>
       {msg && (
         <p className={msg.err ? 'err' : undefined}>
