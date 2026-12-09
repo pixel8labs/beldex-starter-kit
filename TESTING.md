@@ -61,7 +61,7 @@ Negative checks:
 
 ## 7. Privacy tokens (optional)
 
-Needs wallet extension v1.3+ and a token on testnet. Tokens are registered in the wallet panel, not from a dapp.
+Needs a wallet build with token support (the Chrome Web Store 1.0.4 works) and a token on testnet. Tokens are registered in the wallet panel, not from a dapp.
 
 1. Open the privacy tokens example and click **Connect and list my tokens**.
 2. Paste a token id and click **getTokenInfo**.
