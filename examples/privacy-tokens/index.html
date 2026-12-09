@@ -4,15 +4,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../theme.css">
 <h1>Privacy tokens (HF22, testnet)</h1>
+<section>
 <p>Needs wallet extension v1.3+ on testnet. Tokens are registered in the wallet panel, not from dapps.</p>
 <button id="connect" class="btn-primary">Connect and list my tokens</button>
+</section>
+<section>
 <h2>Look up a token</h2>
 <input id="tokenId" placeholder="token id (1–64 chars A-Za-z0-9)">
 <button id="info">getTokenInfo</button>
+</section>
+<section>
 <h2>Send a token</h2>
 <input id="to" placeholder="recipient testnet address">
 <input id="amount" placeholder="amount in token units, e.g. 1.5">
 <button id="send" class="btn-primary">Send (fee is paid in BDX)</button>
+</section>
 <pre id="out"></pre>
 <script src="https://cdn.jsdelivr.net/npm/@bdxi/web3js@1.0.2/dist/bdx-web3.global.js"></script>
 <script type="module">
