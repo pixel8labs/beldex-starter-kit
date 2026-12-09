@@ -21,7 +21,7 @@ Category: Developer tools, SDKs and infrastructure.
 2. **`create-beldex-app` CLI.** `npx create-beldex-app my-app --template next` scaffolds a template, writes testnet config and prints wallet setup steps.
 3. **Testing kit.** A packaged mock wallet that implements `BeldexProvider` (states, rejections, unknown outcomes, tokens) so dapps can run CI without the extension. We'd offer it upstream to `bdx-web3js`.
 4. **Server-side toolkit.** A Node client for LWS and daemon RPC that confirms incoming payments with a view key, plus a JS verifier for SigV1 and `beldex-auth-v1` proofs. This unblocks backends, which the browser-only SDK can't serve today.
-5. **Testnet faucet.** A rate-limited faucet for BDX and test Privacy Tokens, with an API the CLI can call.
+5. **Test-wallet funding.** Pre-funded wallets or a keyed faucet API so CI and the CLI can fund test wallets without the CAPTCHA on faucet.beldex.dev, plus test Privacy Tokens for dapp testing.
 6. **Docs site.** Guides, API reference generated from the SDK types, and recipes for payments, auth and tokens.
 7. **EVM sidechain support.** Once Beldex launches the sidechain, add templates and docs for EVM contracts that bridge to BDX privacy features.
 8. **Upstream fixes.** PRs to `bdx-web3js` and the wallet for the docs drift, the `'use client'` directive, checksum validation in `checkAddress` and release builds of the wallet.
@@ -33,7 +33,7 @@ Category: Developer tools, SDKs and infrastructure.
 | M1 | Starter kit MVP (this repo), live end-to-end testnet run recorded, upstream docs PRs | 2 weeks |
 | M2 | `create-beldex-app` CLI with 3 templates, packaged mock wallet, CI on every template | 4 weeks |
 | M3 | Server-side toolkit (payment confirmation, signature verification) and payment-link template | 6 weeks |
-| M4 | Testnet faucet and docs site | 4 weeks |
+| M4 | CI funding for test wallets and docs site | 4 weeks |
 | M5 | EVM sidechain templates | Starts when the sidechain testnet launches, about 4 weeks |
 
 We'd release funding per milestone after verification on Beldex testnet, matching the program's staged model.

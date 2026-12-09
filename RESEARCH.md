@@ -51,7 +51,7 @@ Events: `connect`, `disconnect`, `accountsChanged`, `networkChanged`, `balanceCh
 
 ## Wallet extension
 
-- We found no Chrome Web Store listing. The GitHub `v1.0.0` release has no build attached. A developer has to clone the repo, run `npm run build:chrome:testnet` and load `dist-testnet/` unpacked.
+- The wallet is on the Chrome Web Store (https://chromewebstore.google.com/detail/beldex-wallet/onhnehjhhionmnbidajneakngpiefapa), linked from Beldex's setup guide. Building from source (`npm run build:chrome:testnet`, then load `dist-testnet/` unpacked) still works for testing unreleased wallet changes. (Our first pass missed the store listing.)
 - The extension switches networks at runtime (Settings → Network). The same keypair produces a different address on each chain.
 - The extension only connects to `https` origins and loopback (`localhost`), so local dev on `http://localhost` works and plain `http` LAN hosts don't.
 - The extension can't receive on subaddresses, because its LWS can't scan them. The protocol still allows sending to one. `paymentId` is rejected, so use integrated addresses instead.
@@ -67,7 +67,7 @@ Events: `connect`, `disconnect`, `accountsChanged`, `networkChanged`, `balanceCh
 ## What we could not verify
 
 - **Real extension round trip.** We did not build or load the wallet extension in this session, and we created no wallet. Connect, balance and send against the real extension still need a manual run (see QUICKSTART.md).
-- **A real testnet transfer.** We found no public faucet, and testnet runs proof of stake, so you can't mine test BDX. Without funds we couldn't send.
+- **A real testnet transfer.** The official faucet (https://faucet.beldex.dev, 205 tBDX per address per 24h) sits behind a CAPTCHA, so a person has to claim the funds. We didn't claim any. (Our first pass missed this faucet.)
 
 ## Gaps and rough edges (grant material)
 
@@ -75,8 +75,8 @@ Ranked by how much each one slows a new developer down.
 
 1. **No server-side path.** Every read goes through the user's browser wallet. A backend can't confirm that a payment arrived, read chain state or look up a transaction with this SDK. Payment links, checkouts and anything with a backend hit this first. Fix: a Node client for LWS and daemon RPC that can check incoming payments with a view key.
 2. **No server-side signature check.** `verifyMessage()` routes through the wallet extension. A backend verifying a "Sign in with Beldex" proof needs `beldex-wallet-cli`. Fix: a pure JS (or WASM) SigV1 verifier.
-3. **No faucet.** We found no public testnet faucet, and proof of stake rules out mining. Fix: a rate-limited faucet, ideally one that can also send test Privacy Tokens.
-4. **Wallet install takes a source build.** There's no store listing and no release zip. Fix: publish signed testnet builds as GitHub release assets.
+3. **The faucet can't be scripted.** https://faucet.beldex.dev works but is CAPTCHA-gated, so CI and a CLI scaffolder can't fund a fresh test wallet. Fix: a faucet API key for registered developers, or pre-funded CI wallets.
+4. **The wallet's GitHub releases have no builds.** The store covers normal installs, but the `v1.0.0` release has no zip, so trying an unreleased wallet change means a source build.
 5. **Version numbers don't line up.** SDK docs gate features on wallet "v1.2+" and "v1.3+", while the extension's `package.json` says `1.0.5` and the only tag is `v1.0.0`. You can't tell which build supports tokens without trying.
 6. **No `'use client'` in the React entry.** Next.js App Router users have to import it from their own client component. The template shows the workaround.
 7. **Docs drift.**
