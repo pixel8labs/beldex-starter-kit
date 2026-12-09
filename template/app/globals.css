@@ -1,7 +1,0 @@
-body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
-section { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0; }
-input, button { font: inherit; padding: 6px 10px; }
-input { width: 100%; box-sizing: border-box; margin: 4px 0 12px; }
-code { word-break: break-all; }
-.warn { color: #a15c00; }
-.err { color: #b00020; }
