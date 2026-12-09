@@ -4,11 +4,19 @@
 <style>body{font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap;word-break:break-all}</style>
 <h1>Chain info + balance</h1>
 <p>Public calls run without connecting. Connect to read your address and balance.</p>
+<p id="explorer">Testnet explorer: loading…</p>
 <button id="connect" disabled>Connect</button>
 <pre id="out">Detecting wallet…</pre>
 <script src="https://cdn.jsdelivr.net/npm/@bdxi/web3js@1.0.2/dist/bdx-web3.global.js"></script>
 <script type="module">
 const { detectProvider, BeldexWeb3, fromAtomic } = window.BdxWeb3
+// Not the SDK: the public testnet explorer, so this line works without a wallet.
+fetch('https://testnet.beldex.dev/api/networkinfo')
+  .then(r => r.json())
+  .then(({ data }) => document.getElementById('explorer').textContent =
+    `Testnet explorer: ${data.nettype}, height ${data.height}, hard fork ${data.current_hf_version}`)
+  .catch(e => document.getElementById('explorer').textContent = `Testnet explorer unreachable: ${e.message}`)
+
 const out = document.getElementById('out')
 const log = (label, v) => out.textContent += `\n${label}: ${JSON.stringify(v, (_, x) => typeof x === 'bigint' ? x.toString() : x, 2)}`
 

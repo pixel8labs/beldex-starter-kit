@@ -11,9 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - run: npm ci
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
         working-directory: template
-      - run: npx next build
+      - run: pnpm run cf-build
         working-directory: template
       - run: npm ci && npm start
         working-directory: examples/node-utils

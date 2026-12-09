@@ -1,0 +1,19 @@
+name: Deploy Frontend Staging
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'template/**'
+      - 'examples/**'
+      - 'infra/frontend/**'
+      - '.github/workflows/frontend.staging.yml'
+
+jobs:
+  deploy:
+    uses: pixel8labs/infra/.github/workflows/deploy-cf-worker.yml@v5.0.2
+    with:
+      environment: staging
+      work-dir: infra/frontend
+    secrets: inherit

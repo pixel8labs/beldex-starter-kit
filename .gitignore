@@ -3,3 +3,6 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+.open-next/
+.wrangler/
+template/public/examples/

@@ -2,9 +2,12 @@
   "name": "beldex-next-template",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "examples": "node scripts/copy-examples.mjs",
+    "dev": "node scripts/copy-examples.mjs && next dev",
+    "build": "node scripts/copy-examples.mjs && next build",
+    "start": "next start",
+    "cf-build": "node scripts/copy-examples.mjs && opennextjs-cloudflare build",
+    "cf-preview": "opennextjs-cloudflare preview"
   },
   "engines": {
     "node": ">=20.9"
@@ -19,6 +22,16 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@opennextjs/cloudflare": "~1.20.20",
+    "wrangler": "^4.172.1"
+  },
+  "packageManager": "pnpm@10.30.3",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "workerd"
+    ]
   }
 }

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must equal "<name>-<service>" from infra/frontend/index.ts; wrangler appends the env (-staging).
+  "name": "beldex-starter-kit-staging",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  // The deploy workflow injects Pulumi `variables` here.
+  "env": {
+    "staging": { "vars": {} },
+    "production": { "vars": {} },
+  },
+}
