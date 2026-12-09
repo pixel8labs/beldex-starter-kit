@@ -2,7 +2,7 @@
 
 Templates and examples for building privacy-first apps on Beldex testnet with [`@bdxi/web3js`](https://www.npmjs.com/package/@bdxi/web3js) and the Beldex Wallet extension.
 
-Start with [QUICKSTART.md](QUICKSTART.md).
+Start with [QUICKSTART.md](QUICKSTART.md). Staging demo: https://beldex-starter-kit-staging.p8l.dev (testing steps in [TESTING.md](TESTING.md)).
 
 | Path | What it shows |
 |---|---|

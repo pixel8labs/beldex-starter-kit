@@ -1,0 +1,13 @@
+{
+  "name": "beldex-starter-kit-frontend",
+  "main": "index.ts",
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@pixel8labs/infra": "5.0.1",
+    "@pulumi/cloudflare": "^6",
+    "@pulumi/pulumi": "^3"
+  }
+}

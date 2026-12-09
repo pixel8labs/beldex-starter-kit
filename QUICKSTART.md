@@ -39,8 +39,9 @@ Your balance appears once the wallet syncs. Check incoming transactions on `http
 
 ```bash
 cd template
-npm install
-npm run dev
+corepack enable   # once; the template pins pnpm
+pnpm install
+pnpm dev
 ```
 
 Open `http://localhost:3000`. The wallet only talks to `https` pages and `localhost`, so a LAN IP won't connect.
@@ -50,6 +51,8 @@ Open `http://localhost:3000`. The wallet only talks to `https` pages and `localh
 3. Enter a testnet address and an amount, click **Send** and approve in the wallet. You'll get a fee and a link to the transaction on the testnet explorer.
 
 ## 5. Try the examples
+
+The hosted staging copy and a full test walkthrough live in [TESTING.md](TESTING.md).
 
 ```bash
 # chain info + balance and privacy tokens: plain HTML, no build step

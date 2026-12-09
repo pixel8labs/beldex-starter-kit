@@ -13,6 +13,10 @@ export default function Page() {
       <h1>Beldex testnet starter</h1>
       <ConnectButton />
       <Wallet />
+      <p>
+        More examples: <a href="/examples/chain-info/index.html">chain info</a> ·{' '}
+        <a href="/examples/privacy-tokens/index.html">privacy tokens</a>
+      </p>
     </BeldexProvider>
   )
 }
