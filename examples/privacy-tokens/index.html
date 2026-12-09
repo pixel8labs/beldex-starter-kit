@@ -19,14 +19,13 @@ const { detectProvider, BeldexWeb3, BdxRpcError, fromTokenAtomic, toTokenAtomic,
 const $ = id => document.getElementById(id)
 const log = (label, v) => $('out').textContent = `${label}: ${JSON.stringify(v, (_, x) => typeof x === 'bigint' ? x.toString() : x, 2)}\n\n` + $('out').textContent
 
+const NO_WALLET = 'Beldex Wallet extension not found (see QUICKSTART.md)'
 const provider = await detectProvider()
-if (!provider) {
-  log('error', 'Beldex Wallet extension not found (see QUICKSTART.md)')
-  throw new Error('no wallet')
-}
-const bdx = new BeldexWeb3(provider)
+const bdx = provider && new BeldexWeb3(provider)
+if (!bdx) log('error', NO_WALLET)
 
 const run = fn => async () => {
+  if (!bdx) return log('error', NO_WALLET)
   try { await fn() } catch (e) {
     if (BdxRpcError.isUserRejection(e)) return log('rejected', 'user declined in wallet')
     // -32601: wallet older than v1.3; -32603: LWS without token support; -32602: unknown token id
