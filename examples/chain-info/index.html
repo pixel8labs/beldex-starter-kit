@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Beldex: chain info + balance (no build step)</title>
+<style>body{font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap;word-break:break-all}</style>
+<h1>Chain info + balance</h1>
+<p>Public calls run without connecting. Connect to read your address and balance.</p>
+<button id="connect" disabled>Connect</button>
+<pre id="out">Detecting wallet…</pre>
+<script src="https://cdn.jsdelivr.net/npm/@bdxi/web3js@1.0.2/dist/bdx-web3.global.js"></script>
+<script type="module">
+const { detectProvider, BeldexWeb3, fromAtomic } = window.BdxWeb3
+const out = document.getElementById('out')
+const log = (label, v) => out.textContent += `\n${label}: ${JSON.stringify(v, (_, x) => typeof x === 'bigint' ? x.toString() : x, 2)}`
+
+const provider = await detectProvider({ timeoutMs: 3000 })
+if (!provider) {
+  out.textContent = 'Beldex Wallet extension not found (see QUICKSTART.md).'
+} else {
+  const bdx = new BeldexWeb3(provider)
+  out.textContent = 'Wallet found.'
+  // Public tier: no grant needed.
+  try {
+    log('getState()', await bdx.getState())
+    log('getNetwork()', await bdx.getNetwork())
+  } catch (e) {
+    log('error', { code: e.code, message: e.message })
+  }
+
+  const btn = document.getElementById('connect')
+  btn.disabled = false
+  btn.onclick = async () => {
+    try {
+      log('connect()', await bdx.connect())
+      const b = await bdx.getBalance()
+      log('getBalance()', { ...b, unlockedBdx: fromAtomic(b.unlocked), totalBdx: fromAtomic(b.total) })
+    } catch (e) {
+      log('error', { code: e.code, message: e.message })
+    }
+  }
+  bdx.on('balanceChanged', d => log('event balanceChanged', d))
+  bdx.on('networkChanged', d => log('event networkChanged', d))
+}
+</script>

@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Beldex: privacy tokens (testnet)</title>
+<style>body{font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px}input{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:6px}pre{background:#f4f4f4;padding:12px;white-space:pre-wrap;word-break:break-all}</style>
+<h1>Privacy tokens (HF22, testnet)</h1>
+<p>Needs wallet extension v1.3+ on testnet. Tokens are registered in the wallet panel, not from dapps.</p>
+<button id="connect">Connect and list my tokens</button>
+<h2>Look up a token</h2>
+<input id="tokenId" placeholder="token id (1–64 chars A-Za-z0-9)">
+<button id="info">getTokenInfo</button>
+<h2>Send a token</h2>
+<input id="to" placeholder="recipient testnet address">
+<input id="amount" placeholder="amount in token units, e.g. 1.5">
+<button id="send">Send (fee is paid in BDX)</button>
+<pre id="out"></pre>
+<script src="https://cdn.jsdelivr.net/npm/@bdxi/web3js@1.0.2/dist/bdx-web3.global.js"></script>
+<script type="module">
+const { detectProvider, BeldexWeb3, BdxRpcError, fromTokenAtomic, toTokenAtomic, fromAtomic, checkAddress } = window.BdxWeb3
+const $ = id => document.getElementById(id)
+const log = (label, v) => $('out').textContent = `${label}: ${JSON.stringify(v, (_, x) => typeof x === 'bigint' ? x.toString() : x, 2)}\n\n` + $('out').textContent
+
+const provider = await detectProvider()
+if (!provider) {
+  log('error', 'Beldex Wallet extension not found (see QUICKSTART.md)')
+  throw new Error('no wallet')
+}
+const bdx = new BeldexWeb3(provider)
+
+const run = fn => async () => {
+  try { await fn() } catch (e) {
+    if (BdxRpcError.isUserRejection(e)) return log('rejected', 'user declined in wallet')
+    // -32601: wallet older than v1.3; -32603: LWS without token support; -32602: unknown token id
+    log('error', { code: e.code, message: e.message })
+  }
+}
+
+$('connect').onclick = run(async () => {
+  await bdx.connect()
+  const { tokens, height } = await bdx.getTokenBalances()
+  log(`tokens at height ${height}`, tokens.map(t => t.status !== 'confirmed'
+    ? { tokenId: t.tokenId, status: t.status } // 'unknown' is not zero
+    : { tokenId: t.tokenId, ticker: t.ticker, unlocked: fromTokenAtomic(t.unlocked, t.decimalPoint), locked: fromTokenAtomic(t.locked, t.decimalPoint) }))
+})
+
+$('info').onclick = run(async () => log('getTokenInfo', await bdx.getTokenInfo($('tokenId').value.trim())))
+
+// Same (to, token, amount) reuses the key so the wallet replays an earlier outcome instead of paying twice.
+let pending = null
+$('send').onclick = run(async () => {
+  const tokenId = $('tokenId').value.trim()
+  const to = $('to').value.trim()
+  const check = checkAddress(to, bdx.network ?? 'testnet')
+  if (!check.valid) return log('invalid address', check.reason)
+  // Decimals must come from the chain, never from user input.
+  const info = await bdx.getTokenInfo(tokenId)
+  const amount = toTokenAtomic($('amount').value.trim(), info.decimalPoint)
+  const same = pending && pending.to === to && pending.tokenId === tokenId && pending.amount === amount
+  pending = { to, tokenId, amount, key: same ? pending.key : crypto.randomUUID() }
+  const r = await bdx.sendTransactionSafe({ to, tokenId, amount, idempotencyKey: pending.key })
+  if (r.status === 'confirmed') pending = null
+  log('send', r.status === 'confirmed'
+    ? { txHash: r.txHash, feeBdx: fromAtomic(r.fee), explorer: `https://testnet.beldex.dev/tx/${r.txHash}` }
+    : r)
+})
+</script>
