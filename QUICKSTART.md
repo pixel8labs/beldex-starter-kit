@@ -6,32 +6,18 @@ You'll install the Beldex Wallet extension, point it at testnet, fund it, and ru
 
 - Node 22 (the template needs Node 20.9 or newer; `.nvmrc` pins 22)
 - Chrome, Brave or Edge (Firefox works for the wallet, but these steps use Chrome)
-- git
 
-## 2. Install the wallet extension (testnet build)
+## 2. Install the wallet extension
 
-The extension has no store listing yet, so build it from source:
+Install **Beldex Wallet** from the Chrome Web Store: https://chromewebstore.google.com/detail/beldex-wallet/onhnehjhhionmnbidajneakngpiefapa
 
-```bash
-git clone https://github.com/Beldex-Coin/beldex-wallet-extension.git
-cd beldex-wallet-extension
-npm install
-npm run build:chrome:testnet
-```
+Open the side panel, create a wallet and write down the 25-word seed. Go to **Settings → Network** and pick **testnet**. The header shows an amber testnet label.
 
-Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `dist-testnet/` folder. The extension shows up as "Beldex Wallet (Testnet)".
-
-Open the side panel, create a wallet and write down the 25-word seed. Check that the header shows the amber testnet label. If it doesn't, switch in **Settings → Network**.
-
-Copy your address. Testnet addresses start with `9`, `A` or `B`.
+Copy your address. Testnet addresses start with `9`, `A` or `B`. A `bx…` address is mainnet.
 
 ## 3. Get test BDX
 
-Testnet runs proof of stake, so you can't mine test BDX, and we found no public faucet. To get funds:
-
-- Ask in the Beldex developer community channels (linked from beldex.io) and post your testnet address.
-- If you hold a Beldex grant, ask your grant contact.
-- Or have a teammate with testnet funds send you some.
+Claim 205 tBDX from the official faucet at https://faucet.beldex.dev. Connect your wallet or paste your testnet address, complete the CAPTCHA and click **Get Faucet**. You can claim once per address every 24 hours.
 
 Your balance appears once the wallet syncs. Check incoming transactions on `https://testnet.beldex.dev`.
 

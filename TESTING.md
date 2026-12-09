@@ -12,39 +12,27 @@ Every merge to `main` that touches `template/`, `examples/` or `infra/frontend/`
 
 ## 1. Install the wallet extension in Chrome
 
-The Beldex Wallet has no Chrome Web Store listing, so you build the testnet version yourself (Node 22 or newer):
+Install **Beldex Wallet** from the Chrome Web Store: https://chromewebstore.google.com/detail/beldex-wallet/onhnehjhhionmnbidajneakngpiefapa
 
-```bash
-git clone https://github.com/Beldex-Coin/beldex-wallet-extension.git
-cd beldex-wallet-extension
-npm install
-npm run build:chrome:testnet
-```
+Beldex's own setup guide links this listing (https://beldex.io/blog/how-to-set-up-the-beldex-extension-wallet). Pin it from the puzzle-piece menu so you can open its side panel.
 
-1. Open `chrome://extensions` and switch on **Developer mode** (top right).
-2. Click **Load unpacked** and pick the `dist-testnet/` folder.
-3. Pin "Beldex Wallet (Testnet)" from the puzzle-piece menu so you can open its side panel.
+## 2. Switch to testnet and get your testnet address
 
-## 2. Create a testnet wallet
+1. Open the side panel. Create a wallet, or use the one you already have.
+2. Go to **Settings → Network** and pick **testnet**. An amber testnet label appears next to the wordmark.
+3. Copy your address from the receive screen. On testnet it starts with `9`, `A` or `B`.
 
-1. Open the side panel and choose **Create wallet**.
-2. Set a password and write down the 25-word seed. The wallet quizzes you on it.
-3. Check for the amber testnet label next to the wordmark. If it's missing, go to **Settings → Network** and pick testnet.
-4. Copy your address from the receive screen. Testnet addresses start with `9`, `A` or `B`.
+The same account has a different address on each network. A mainnet address starts with `bx`, and the faucet and the template both reject it on testnet. If you'd rather keep test keys apart from real funds, create a separate wallet just for testing.
 
-Use a fresh wallet for testing. Never import a mainnet seed into a test build.
+## 3. Get test BDX from the faucet
 
-## 3. Get test BDX
+1. Open the official faucet: https://faucet.beldex.dev
+2. Click **Connect Wallet** so it fills in your testnet address, or paste the `9…`/`A…`/`B…` address yourself.
+3. Complete the CAPTCHA and click **Get Faucet**.
 
-Testnet runs proof of stake, so you can't mine, and we found no public faucet. Send this to the Beldex team (community channels linked from beldex.io, or your grant contact):
+The faucet gives 205 tBDX per address (and per IP) every 24 hours. Test BDX has no monetary value. Funds show up after the wallet syncs, and you can follow the chain on https://testnet.beldex.dev. Registering a Privacy Token needs about 200 tBDX, so one faucet claim covers it.
 
-> Hi Beldex team, we're building a developer starter kit on Beldex testnet as part of a grant application. Could you send some testnet BDX to this address so we can test transfers and Privacy Tokens?
->
-> `<your testnet address>`
->
-> About 100 testnet BDX would cover our test runs. If there's a testnet faucet we missed, a link would help too. Thanks!
-
-Funds show up in the wallet after it syncs. You can confirm the chain height on `https://testnet.beldex.dev`.
+If the faucet is down, ask in the Beldex community channels linked from beldex.io and post your testnet address.
 
 ## 4. Smoke test (no wallet needed)
 

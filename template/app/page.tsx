@@ -6,6 +6,7 @@ import { BeldexProvider, ConnectButton, useBalance, useBeldex } from '@bdxi/web3
 import { BdxRpcError, checkAddress, fromAtomic, toAtomic } from '@bdxi/web3js'
 
 const EXPLORER_TX = 'https://testnet.beldex.dev/tx/'
+const WALLET_STORE = 'https://chromewebstore.google.com/detail/beldex-wallet/onhnehjhhionmnbidajneakngpiefapa'
 // ConnectButton merges this over its inline defaults; undefined drops each default so theme.css applies.
 const UNSTYLED = { background: undefined, color: undefined, border: undefined, cursor: undefined, padding: undefined, fontWeight: undefined, fontFamily: undefined, fontSize: undefined }
 
@@ -13,7 +14,7 @@ export default function Page() {
   return (
     <BeldexProvider>
       <h1>Beldex testnet starter</h1>
-      <ConnectButton className="btn btn-primary" style={UNSTYLED} />
+      <ConnectButton className="btn btn-primary" style={UNSTYLED} installUrl={WALLET_STORE} />
       <Wallet />
       <p>
         More examples: <a href="/examples/chain-info/index.html">chain info</a> ·{' '}
@@ -27,7 +28,7 @@ function Wallet() {
   const { status, address, network } = useBeldex()
   if (status === 'detecting') return <p>Looking for the Beldex Wallet extension…</p>
   if (status === 'unavailable')
-    return <p>Beldex Wallet extension not found. See QUICKSTART.md to install the testnet build.</p>
+    return <p>Beldex Wallet extension not found. Install it from the Chrome Web Store, then switch it to testnet in Settings → Network.</p>
   if (!address) return <p>Click Connect and approve the request in the wallet.</p>
   return (
     <>
