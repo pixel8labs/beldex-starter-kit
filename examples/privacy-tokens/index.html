@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../theme.css">
 <h1>Privacy tokens (HF22, testnet)</h1>
 <section>
-<p>Needs wallet extension v1.3+ on testnet. Tokens are registered in the wallet panel, not from dapps.</p>
+<p>Needs a Beldex Wallet build with token support on testnet (the Chrome Web Store 1.0.4 works). Tokens are registered in the wallet panel, not from dapps.</p>
 <button id="connect" class="btn-primary">Connect and list my tokens</button>
 </section>
 <section>
@@ -35,7 +35,7 @@ const run = fn => async () => {
   if (!bdx) return log('error', NO_WALLET)
   try { await fn() } catch (e) {
     if (BdxRpcError.isUserRejection(e)) return log('rejected', 'user declined in wallet')
-    // -32601: wallet older than v1.3; -32603: LWS without token support; -32602: unknown token id
+    // -32601: wallet build without token support; -32603: LWS without token support; -32602: unknown token id
     log('error', { code: e.code, message: e.message })
   }
 }

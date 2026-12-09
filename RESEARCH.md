@@ -77,7 +77,7 @@ Ranked by how much each one slows a new developer down.
 2. **No server-side signature check.** `verifyMessage()` routes through the wallet extension. A backend verifying a "Sign in with Beldex" proof needs `beldex-wallet-cli`. Fix: a pure JS (or WASM) SigV1 verifier.
 3. **The faucet can't be scripted.** https://faucet.beldex.dev works but is CAPTCHA-gated, so CI and a CLI scaffolder can't fund a fresh test wallet. Fix: a faucet API key for registered developers, or pre-funded CI wallets.
 4. **The wallet's GitHub releases have no builds.** The store covers normal installs, but the `v1.0.0` release has no zip, so trying an unreleased wallet change means a source build.
-5. **Version numbers don't line up.** SDK docs gate features on wallet "v1.2+" and "v1.3+", while the extension's `package.json` says `1.0.5` and the only tag is `v1.0.0`. You can't tell which build supports tokens without trying.
+5. **Version numbers don't line up.** SDK docs gate features on wallet "v1.2+" and "v1.3+", while the extension's `package.json` says `1.0.5` and the only tag is `v1.0.0`. You can't tell which build supports tokens without trying. In practice the Chrome Web Store build 1.0.4 answers `bdx_getTokenBalances` on testnet (checked 2026-12-09).
 6. **No `'use client'` in the React entry.** Next.js App Router users have to import it from their own client component. The template shows the workaround.
 7. **Docs drift.**
    - The CHANGELOG lists Privacy Tokens and testnet support under "Unreleased", yet they ship in 1.0.2. There are no 1.0.1 or 1.0.2 entries.
