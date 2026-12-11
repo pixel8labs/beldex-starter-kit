@@ -78,15 +78,15 @@ Ranked by how much each one slows a new developer down.
 3. **The faucet can't be scripted.** https://faucet.beldex.dev works but is CAPTCHA-gated, so CI and a CLI scaffolder can't fund a fresh test wallet. Fix: a faucet API key for registered developers, or pre-funded CI wallets.
 4. **The wallet's GitHub releases have no builds.** The store covers normal installs, but the `v1.0.0` release has no zip, so trying an unreleased wallet change means a source build.
 5. **Version numbers don't line up.** SDK docs gate features on wallet "v1.2+" and "v1.3+", while the extension's `package.json` says `1.0.5` and the only tag is `v1.0.0`. You can't tell which build supports tokens without trying. In practice the Chrome Web Store build 1.0.4 answers `bdx_getTokenBalances` on testnet (checked 2026-12-09).
-6. **No `'use client'` in the React entry.** Next.js App Router users have to import it from their own client component. The template shows the workaround.
+6. **No `'use client'` in the React entry.** Next.js App Router users have to import it from their own client component. The template shows the workaround. Upstream fix: [bdx-web3js#5](https://github.com/Beldex-Coin/bdx-web3js/pull/5).
 7. **Docs drift.**
-   - The CHANGELOG lists Privacy Tokens and testnet support under "Unreleased", yet they ship in 1.0.2. There are no 1.0.1 or 1.0.2 entries.
-   - The README's API list shows `buildAuthChallenge(address, nonce, ts)`, while the real signature takes one object.
-   - The README lists `.isUnknownOutcome(e)` alongside the `BeldexWeb3` helpers. That static exists only on `BdxRpcError`.
+   - The CHANGELOG lists Privacy Tokens and testnet support under "Unreleased", yet they ship in 1.0.2. There are no 1.0.1 or 1.0.2 entries. Not sent upstream: the repo's `package.json` says 1.0.1 while npm ships 1.0.2, so only the maintainers know which version shipped which entry.
+   - The README's API list shows `buildAuthChallenge(address, nonce, ts)`, while the real signature takes one object. Upstream fix: [bdx-web3js#3](https://github.com/Beldex-Coin/bdx-web3js/pull/3).
+   - The README lists `.isUnknownOutcome(e)` alongside the `BeldexWeb3` helpers. That static exists only on `BdxRpcError`. Upstream fix adds it to `BeldexWeb3`: [bdx-web3js#4](https://github.com/Beldex-Coin/bdx-web3js/pull/4).
    - The wallet's `.env.example` says there is "no in-app network switcher", and its README describes one.
 8. **The upstream examples aren't usable outside the repo.** `examples/` isn't in the npm tarball, and the React demo depends on `file:../..`.
 9. **No packaged mock wallet.** You need a mock to test a dapp in CI. The SDK repo has one inline in `vanilla.html`, but the package doesn't export it.
-10. **`checkAddress` checks shape only.** It checks prefix and length but not the base58 checksum, so a typo passes in the page and only the wallet catches it.
+10. **`checkAddress` checks shape only.** It checks prefix and length but not the base58 checksum, so a typo passes in the page and only the wallet catches it. Not sent upstream: a fix needs a Keccak-256 implementation in a zero-dependency package, and the repo has issues disabled.
 11. **`ConnectButton` install link** defaults to `https://beldex.io`, which has no install instructions.
 12. **The testnet daemon RPC uses plain `http` on a raw IP.** Pages served over https can't call it.
 13. **No SRI hashes published.** The IIFE build is the easy no-build path, but nothing publishes `integrity` hashes for CDN use. The examples pin the version without SRI.
