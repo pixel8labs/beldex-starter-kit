@@ -1,6 +1,7 @@
 {
   "name": "beldex-next-template",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "examples": "node scripts/copy-examples.mjs",
     "dev": "node scripts/copy-examples.mjs && next dev",

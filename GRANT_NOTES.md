@@ -4,7 +4,7 @@ Category: Developer tools, SDKs and infrastructure.
 
 ## Problem
 
-`@bdxi/web3js` gives dapps a careful, well-specified bridge to the Beldex Wallet extension. A new developer still has to assemble everything around it: build the wallet from source, find testnet endpoints, find test BDX, work out the Next.js client boundary and handle send outcomes safely. RESEARCH.md lists twelve gaps we hit in one day of building.
+`@bdxi/web3js` gives dapps a careful, well-specified bridge to the Beldex Wallet extension. A new developer still has to assemble everything around it: install the wallet and switch it to testnet, find testnet endpoints and the faucet, work out the Next.js client boundary and handle send outcomes safely. RESEARCH.md lists 13 gaps we hit while building.
 
 ## MVP (this repository)
 
