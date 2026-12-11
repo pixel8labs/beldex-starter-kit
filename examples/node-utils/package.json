@@ -1,7 +1,12 @@
 {
   "name": "beldex-node-utils-example",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "scripts": { "start": "node index.mjs" },
-  "dependencies": { "@bdxi/web3js": "1.0.2" }
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@bdxi/web3js": "1.0.2"
+  }
 }

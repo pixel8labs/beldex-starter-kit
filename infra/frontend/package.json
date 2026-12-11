@@ -9,5 +9,6 @@
     "@pixel8labs/infra": "5.0.1",
     "@pulumi/cloudflare": "^6",
     "@pulumi/pulumi": "^3"
-  }
+  },
+  "license": "MIT"
 }
